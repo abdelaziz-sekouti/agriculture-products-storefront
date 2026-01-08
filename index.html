@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traditional Agriculture Products Store - Farm essentials, wheat, rice, dals, grains, seeds, fertilizers and more">
+    <meta name="keywords" content="agriculture, farming, wheat, rice, dals, grains, seeds, fertilizers, farm products">
+    <title>Traditional Agriculture Products Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="bg-green-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-leaf text-2xl text-green-300"></i>
+                    <h1 class="text-xl md:text-2xl font-bold">AgriStore</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-green-300 transition">Home</a>
+                    <a href="#products" class="hover:text-green-300 transition">Products</a>
+                    <a href="#about" class="hover:text-green-300 transition">About</a>
+                    <a href="#contact" class="hover:text-green-300 transition">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative hover:text-green-300 transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="admin-btn" class="hover:text-green-300 transition">
+                        <i class="fas fa-user-shield text-xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden hover:text-green-300 transition">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-green-700">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block hover:text-green-300 transition">Home</a>
+                <a href="#products" class="block hover:text-green-300 transition">Products</a>
+                <a href="#about" class="block hover:text-green-300 transition">About</a>
+                <a href="#contact" class="block hover:text-green-300 transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-96 md:h-[500px] overflow-hidden">
+        <div class="hero-slider relative h-full">
+            <div class="slide absolute inset-0 transition-opacity duration-1000">
+                <img src="https://picsum.photos/seed/farm1/1920/500" alt="Agriculture" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">Premium Farm Products</h2>
+                        <p class="text-lg md:text-xl mb-6">Traditional agriculture meets modern convenience</p>
+                        <a href="#products" class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-semibold transition">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="bg-white py-8 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search for wheat, rice, dals, grains, seeds, fertilizers..."
+                        class="w-full px-4 py-3 pr-12 border-2 border-green-600 rounded-lg focus:outline-none focus:border-green-700 text-lg"
+                    >
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-600 hover:text-green-700">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="mt-4 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main id="products" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">Our Products</h2>
+            <p class="text-gray-600 text-lg">High-quality agriculture products for all your farming needs</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button class="category-btn bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition" data-category="all">All Products</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="wheat">Wheat</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="rice">Rice</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="dals">Dals & Pulses</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="grains">Grains</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="seeds">Seeds</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="fertilizers">Fertilizers</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-green-800">Shopping Cart</h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+                <div class="border-t pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xl font-semibold">Total:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-green-600">₹0</span>
+                    </div>
+                    <button id="checkout-btn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-green-800">Checkout</h3>
+                    <button id="close-checkout" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="checkout-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" name="name" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" name="phone" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" name="email" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Delivery Address</label>
+                            <input type="text" name="address" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-600">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                        <select name="payment" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-600">
+                            <option value="upi">UPI Payment</option>
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="bank">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-semibold">Total Amount:</span>
+                            <span id="checkout-total" class="text-2xl font-bold text-green-600">₹0</span>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                            Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AgriStore</h3>
+                    <p class="text-green-200">Your trusted partner for quality agriculture products since 1985.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><a href="#products" class="hover:text-white transition">Products</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Contact Info</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><i class="fas fa-phone mr-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@agristore.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Farm Road, Agriculture District</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-green-700 mt-8 pt-6 text-center text-green-200">
+                <p>&copy; 2024 AgriStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

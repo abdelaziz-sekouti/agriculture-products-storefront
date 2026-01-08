@@ -1,0 +1,204 @@
+/* Custom Styles for Agriculture Store */
+:root {
+    --primary-green: #166534;
+    --secondary-green: #15803d;
+    --accent-amber: #d97706;
+    --light-amber: #fef3c7;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Hero Slider Animation */
+.hero-slider .slide {
+    opacity: 1;
+}
+
+.hero-slider .slide.hidden {
+    opacity: 0;
+}
+
+/* Product Card Hover Effects */
+.product-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--secondary-green);
+}
+
+.product-card .product-image {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+/* Button Animations */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(21, 128, 61, 0.3);
+}
+
+/* Search Input Styling */
+#search-input:focus {
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
+}
+
+/* Category Buttons */
+.category-btn.active {
+    background: var(--secondary-green);
+    color: white;
+}
+
+.category-btn:not(.active):hover {
+    background: var(--primary-green);
+    color: white;
+}
+
+/* Cart Badge Animation */
+#cart-count {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Modal Backdrop Animation */
+.modal-backdrop {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Mobile Menu Animation */
+#mobile-menu {
+    transition: all 0.3s ease;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--secondary-green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-amber);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-green);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green);
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    .hero-slider h2 {
+        font-size: 2rem;
+    }
+    
+    .product-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Admin Panel Specific Styles */
+.admin-header {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+}
+
+.admin-sidebar {
+    background: var(--primary-green);
+}
+
+.admin-card {
+    border-left: 4px solid var(--accent-amber);
+}
+
+/* Order Status Badge */
+.status-pending {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.status-confirmed {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.status-completed {
+    background-color: #10b981;
+    color: white;
+}
+
+/* Invoice Styles */
+.invoice-header {
+    border-bottom: 2px solid var(--primary-green);
+}
+
+.invoice-table {
+    border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+    border: 1px solid #e5e7eb;
+    padding: 8px;
+}
+
+.invoice-table th {
+    background-color: var(--light-amber);
+    font-weight: 600;
+}
+
+/* Print Styles for Invoice */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .invoice-container {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}
