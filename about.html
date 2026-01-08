@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About AgriStore - Traditional agriculture products store with premium quality farm essentials">
+    <meta name="keywords" content="about, agriculture store, farm products, traditional farming, quality products">
+    <title>About Us - AgriStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="bg-green-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-leaf text-2xl text-green-300"></i>
+                    <h1 class="text-xl md:text-2xl font-bold">AgriStore</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-300 transition">Home</a>
+                    <a href="products.html" class="hover:text-green-300 transition">Products</a>
+                    <a href="about.html" class="hover:text-green-300 transition font-semibold">About</a>
+                    <a href="contact.html" class="hover:text-green-300 transition">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="hover:text-green-300 transition">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden hover:text-green-300 transition">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-green-700">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block hover:text-green-300 transition">Home</a>
+                <a href="about.html" class="block hover:text-green-300 transition font-semibold">About</a>
+                <a href="contact.html" class="block hover:text-green-300 transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="bg-gradient-to-r from-green-700 to-green-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">About AgriStore</h1>
+            <p class="text-xl text-green-100">Your trusted partner for quality agriculture products since 1985</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-green-800 mb-6">Our Story</h2>
+                    <div class="space-y-4 text-gray-600">
+                        <p class="text-lg leading-relaxed">
+                            Founded in 1985, AgriStore has been serving the farming community with dedication and
+                            passion.
+                            What started as a small family-run business has grown into a trusted name in agriculture
+                            products,
+                            serving farmers across Morocco and beyond.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            Our journey began with a simple mission: to provide farmers with high-quality, affordable
+                            agriculture
+                            products that would help them increase their yield and improve their livelihood. Over the
+                            decades,
+                            we've built strong relationships with farmers, suppliers, and agricultural experts.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            Today, AgriStore stands as a symbol of trust and quality in the agriculture sector. We
+                            combine
+                            traditional farming knowledge with modern agricultural practices to bring you the best
+                            products
+                            available in the market.
+                        </p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/farmstory/600/400" alt="AgriStore Story"
+                        class="rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -right-6 bg-green-600 text-white p-4 rounded-lg shadow-lg">
+                        <div class="text-3xl font-bold">39+</div>
+                        <div class="text-sm">Years of Service</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-bullseye text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        To empower farmers with premium quality agriculture products at competitive prices,
+                        ensuring sustainable farming practices and contributing to food security. We strive to be
+                        the most reliable partner for farmers' success through innovation, integrity, and exceptional
+                        service.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-eye text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">Our Vision</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        To become the leading agriculture products provider in Morocco, known for quality,
+                        reliability, and customer satisfaction. We aim to bridge the gap between traditional farming
+                        methods and modern agricultural technology, creating a sustainable future for generations to
+                        come.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-green-800 mb-12 text-center">Our Core Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">Trust</h3>
+                    <p class="text-gray-600">Building lasting relationships through honesty and reliability in every
+                        interaction.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">Quality</h3>
+                    <p class="text-gray-600">Providing only the finest agriculture products that meet and exceed
+                        industry standards.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">Sustainability</h3>
+                    <p class="text-gray-600">Promoting environmentally friendly farming practices for a healthier
+                        planet.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">Community</h3>
+                    <p class="text-gray-600">Supporting local farmers and contributing to agricultural development in
+                        our region.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-green-800 mb-12 text-center">Meet Our Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/seed/owner/400/300" alt="Store Owner"
+                        class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">Store Owner</h3>
+                        <p class="text-gray-600 mb-4">Leading with passion and expertise in agriculture for over 25
+                            years.</p>
+                        <div class="flex space-x-3">
+                            <a href="tel:+212612236660" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="mailto:sekoutiabdelaziz0@gmail.com" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/seed/manager/400/300" alt="Store Manager"
+                        class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">Store Manager</h3>
+                        <p class="text-gray-600 mb-4">Ensuring smooth operations and excellent customer service daily.
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="tel:+212612236660" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="mailto:sekoutiabdelaziz0@gmail.com" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://picsum.photos/seed/advisor/400/300" alt="Agriculture Advisor"
+                        class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-2">Agriculture Advisor</h3>
+                        <p class="text-gray-600 mb-4">Providing expert guidance on farming practices and product
+                            selection.</p>
+                        <div class="flex space-x-3">
+                            <a href="tel:+212612236660" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="mailto:sekoutiabdelaziz0@gmail.com" class="text-green-600 hover:text-green-700">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-16 bg-green-800 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">Our Impact</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-green-300 mb-2">10,000+</div>
+                    <div class="text-green-100">Happy Farmers</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-green-300 mb-2">50+</div>
+                    <div class="text-green-100">Quality Products</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-green-300 mb-2">39+</div>
+                    <div class="text-green-100">Years Experience</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-green-300 mb-2">24/7</div>
+                    <div class="text-green-100">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-green-800 mb-4">Ready to Experience Quality Agriculture Products?</h2>
+            <p class="text-xl text-gray-600 mb-8">Join thousands of satisfied farmers who trust AgriStore for their
+                farming needs.</p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="index.html"
+                    class="bg-green-600 text-white px-8 py-4 rounded-lg hover:bg-green-700 transition font-semibold text-lg">
+                    <i class="fas fa-shopping-cart mr-2"></i>Browse Products
+                </a>
+                <a href="contact.html"
+                    class="bg-green-800 text-white px-8 py-4 rounded-lg hover:bg-green-900 transition font-semibold text-lg">
+                    <i class="fas fa-phone mr-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AgriStore</h3>
+                    <p class="text-green-200">Your trusted partner for quality agriculture products since 1985.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Contact Info</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><i class="fas fa-phone mr-2"></i> +212 612236660</li>
+                        <li><i class="fas fa-envelope mr-2"></i> sekoutiabdelaziz0@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Derb Bouaalam 185, Syba, Marrakesh</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-green-700 mt-8 pt-6 text-center text-green-200">
+                <p>&copy; 2024 AgriStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>

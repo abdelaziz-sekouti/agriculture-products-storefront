@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our complete collection of premium agriculture products - wheat, rice, dals, grains, seeds, and fertilizers">
+    <meta name="keywords" content="agriculture products, wheat, rice, dals, grains, seeds, fertilizers, farm supplies">
+    <title>All Products - AgriStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="bg-green-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-leaf text-2xl text-green-300"></i>
+                    <h1 class="text-xl md:text-2xl font-bold">AgriStore</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-300 transition">Home</a>
+                    <a href="products.html" class="hover:text-green-300 transition font-semibold">Products</a>
+                    <a href="about.html" class="hover:text-green-300 transition">About</a>
+                    <a href="contact.html" class="hover:text-green-300 transition">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="hover:text-green-300 transition">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden hover:text-green-300 transition">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-green-700">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block hover:text-green-300 transition">Home</a>
+                <a href="products.html" class="block hover:text-green-300 transition font-semibold">Products</a>
+                <a href="about.html" class="block hover:text-green-300 transition">About</a>
+                <a href="contact.html" class="block hover:text-green-300 transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Hero Section -->
+    <section class="bg-gradient-to-r from-green-700 to-green-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">All Products</h1>
+            <p class="text-xl text-green-100">Complete collection of premium agriculture products</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="bg-white py-8 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search for wheat, rice, dals, grains, seeds, fertilizers..."
+                        class="w-full px-4 py-3 pr-12 border-2 border-green-600 rounded-lg focus:outline-none focus:border-green-700 text-lg"
+                    >
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-600 hover:text-green-700">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="mt-4 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Category Filter -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button class="category-btn bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition" data-category="all">All Products</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="wheat">Wheat</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="rice">Rice</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="dals">Dals & Pulses</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="grains">Grains</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="seeds">Seeds</button>
+            <button class="category-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition" data-category="fertilizers">Fertilizers</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold text-green-800"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <img id="modal-image" src="" alt="" class="w-full h-64 object-cover rounded-lg">
+                    </div>
+                    <div>
+                        <p id="modal-description" class="text-gray-600 mb-4"></p>
+                        <div class="mb-4">
+                            <span id="modal-price" class="text-3xl font-bold text-green-600"></span>
+                            <span id="modal-unit" class="text-gray-500 ml-2"></span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-sm text-gray-500">Stock: </span>
+                            <span id="modal-stock" class="font-semibold"></span>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800 mb-2">Specifications:</h4>
+                            <div id="modal-specs" class="space-y-1"></div>
+                        </div>
+                        <button id="modal-add-to-cart" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AgriStore</h3>
+                    <p class="text-green-200">Your trusted partner for quality agriculture products since 1985.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="products.html" class="hover:text-white transition">Products</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Contact Info</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><i class="fas fa-phone mr-2"></i> +212 612236660</li>
+                        <li><i class="fas fa-envelope mr-2"></i> sekoutiabdelaziz0@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Derb Bouaalam 185, Syba, Marrakesh</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-green-700 mt-8 pt-6 text-center text-green-200">
+                <p>&copy; 2024 AgriStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/products.js"></script>
+    <script>
+        // Products Page JavaScript
+        class ProductsPage {
+            constructor() {
+                this.products = products;
+                this.currentCategory = 'all';
+                this.searchQuery = '';
+                this.selectedProduct = null;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.renderProducts();
+            }
+
+            setupEventListeners() {
+                // Mobile menu toggle
+                document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Search functionality
+                const searchInput = document.getElementById('search-input');
+                searchInput.addEventListener('input', (e) => {
+                    this.searchQuery = e.target.value.toLowerCase();
+                    this.filterProducts();
+                });
+
+                // Category filters
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.setActiveCategory(e.target);
+                        this.currentCategory = e.target.dataset.category;
+                        this.filterProducts();
+                    });
+                });
+
+                // Modal controls
+                document.getElementById('close-modal').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                document.getElementById('product-modal').addEventListener('click', (e) => {
+                    if (e.target.id === 'product-modal') {
+                        this.closeModal();
+                    }
+                });
+
+                document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+                    this.addToCartFromModal();
+                });
+            }
+
+            renderProducts(productsToRender = this.products) {
+                const grid = document.getElementById('products-grid');
+                
+                if (productsToRender.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                            <p class="text-xl text-gray-500">No products found</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = productsToRender.map(product => `
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="product-image w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-sm font-semibold">
+                                ${product.category}
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">${product.name}</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">${product.description}</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-2xl font-bold text-green-600">₹${product.price}</span>
+                                <span class="text-sm text-gray-500">per ${product.unit}</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm text-gray-500">Stock: ${product.stock} ${product.unit}</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button 
+                                    onclick="productsPage.showProductDetail(${product.id})" 
+                                    class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition font-semibold text-sm"
+                                >
+                                    <i class="fas fa-eye mr-1"></i>View
+                                </button>
+                                <button 
+                                    onclick="productsPage.addToCart(${product.id})" 
+                                    class="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition font-semibold text-sm"
+                                    ${product.stock === 0 ? 'disabled' : ''}
+                                >
+                                    ${product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            filterProducts() {
+                let filtered = this.products;
+
+                // Filter by category
+                if (this.currentCategory !== 'all') {
+                    filtered = filtered.filter(product => product.category === this.currentCategory);
+                }
+
+                // Filter by search query
+                if (this.searchQuery) {
+                    filtered = filtered.filter(product => 
+                        product.name.toLowerCase().includes(this.searchQuery) ||
+                        product.category.toLowerCase().includes(this.searchQuery) ||
+                        product.description.toLowerCase().includes(this.searchQuery)
+                    );
+                }
+
+                this.renderProducts(filtered);
+            }
+
+            setActiveCategory(activeBtn) {
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('bg-green-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                activeBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                activeBtn.classList.add('bg-green-600', 'text-white');
+            }
+
+            showProductDetail(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (!product) return;
+
+                this.selectedProduct = product;
+
+                // Populate modal
+                document.getElementById('modal-title').textContent = product.name;
+                document.getElementById('modal-image').src = product.image;
+                document.getElementById('modal-image').alt = product.name;
+                document.getElementById('modal-description').textContent = product.description;
+                document.getElementById('modal-price').textContent = `₹${product.price}`;
+                document.getElementById('modal-unit').textContent = `per ${product.unit}`;
+                document.getElementById('modal-stock').textContent = `${product.stock} ${product.unit}`;
+
+                // Populate specifications
+                const specsContainer = document.getElementById('modal-specs');
+                specsContainer.innerHTML = Object.entries(product.specifications).map(([key, value]) => `
+                    <div class="flex justify-between py-1 border-b border-gray-100">
+                        <span class="text-gray-600">${key}:</span>
+                        <span class="font-medium">${value}</span>
+                    </div>
+                `).join('');
+
+                // Update add to cart button
+                const addToCartBtn = document.getElementById('modal-add-to-cart');
+                if (product.stock === 0) {
+                    addToCartBtn.textContent = 'Out of Stock';
+                    addToCartBtn.disabled = true;
+                } else {
+                    addToCartBtn.textContent = 'Add to Cart';
+                    addToCartBtn.disabled = false;
+                }
+
+                // Show modal
+                document.getElementById('product-modal').classList.remove('hidden');
+            }
+
+            closeModal() {
+                document.getElementById('product-modal').classList.add('hidden');
+                this.selectedProduct = null;
+            }
+
+            addToCart(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (!product || product.stock === 0) return;
+
+                // Store in localStorage for main page to access
+                let cart = JSON.parse(localStorage.getItem('agriStore_cart') || '[]');
+                
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    if (existingItem.quantity < product.stock) {
+                        existingItem.quantity++;
+                        this.showNotification('Product quantity updated in cart', 'success');
+                    } else {
+                        this.showNotification('Maximum stock reached', 'error');
+                        return;
+                    }
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                    this.showNotification('Product added to cart', 'success');
+                }
+
+                localStorage.setItem('agriStore_cart', JSON.stringify(cart));
+            }
+
+            addToCartFromModal() {
+                if (this.selectedProduct) {
+                    this.addToCart(this.selectedProduct.id);
+                    this.closeModal();
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-20 right-4 z-50 px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 ${
+                    type === 'success' ? 'bg-green-500 text-white' :
+                    type === 'error' ? 'bg-red-500 text-white' :
+                    'bg-blue-500 text-white'
+                }`;
+                notification.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <i class="fas ${
+                            type === 'success' ? 'fa-check-circle' :
+                            type === 'error' ? 'fa-exclamation-circle' :
+                            'fa-info-circle'
+                        }"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize the products page
+        const productsPage = new ProductsPage();
+    </script>
+</body>
+</html>
